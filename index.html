@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WAV28 OFFICIAL</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+
+body{
+background:linear-gradient(135deg,#ff9ad5 0%, #6ecbff 100%);
+background-attachment:fixed;
+color:#222;
+}
+
+/* NAVBAR */
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px;
+background:#fff;
+position:sticky;
+top:0;
+z-index:20;
+}
+
+.menu-btn{font-size:24px;cursor:pointer}
+
+.logo{
+font-weight:600;
+background:linear-gradient(45deg,#ff4da6,#4da6ff);
+-webkit-background-clip:text;
+color:transparent;
+}
+
+/* SIDEBAR */
+.sidebar{
+position:fixed;
+left:-260px;
+top:0;
+width:260px;
+height:100%;
+background:linear-gradient(180deg,#ff4da6,#4da6ff);
+color:#fff;
+padding:20px;
+transition:.4s;
+z-index:1000;
+box-shadow:5px 0 25px rgba(0,0,0,0.3);
+}
+
+.sidebar.active{left:0}
+
+.sidebar a{
+display:block;
+padding:12px;
+margin:6px 0;
+border-radius:10px;
+cursor:pointer;
+}
+
+.sidebar a:hover{background:rgba(255,255,255,.2)}
+
+/* OVERLAY */
+.overlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.3);
+backdrop-filter:blur(3px);
+display:none;
+z-index:900;
+}
+
+.overlay.active{display:block}
+
+/* PAGE */
+.content{padding:20px}
+
+.page{display:none}
+.page.active{display:block}
+
+/* CARD */
+.card{
+background:#fff;
+padding:15px;
+border-radius:15px;
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+margin-top:10px;
+text-align:center;
+cursor:pointer;
+}
+
+.card img{width:100%;border-radius:12px}
+
+/* GRID */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+
+/* PROFILE */
+.profile-box{
+background:#fff;
+padding:20px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,.1);
+max-width:400px;
+margin:auto;
+}
+
+.profile-box img{width:100%;border-radius:15px;margin-bottom:10px}
+
+/* INPUT */
+input,textarea,select{
+width:100%;
+padding:10px;
+margin-top:10px;
+border-radius:10px;
+border:1px solid #ccc;
+}
+
+button{
+margin-top:10px;
+padding:8px 15px;
+border:none;
+border-radius:15px;
+background:linear-gradient(45deg,#ff4da6,#4da6ff);
+color:#fff;
+cursor:pointer;
+}
+
+/* BANNER */
+.home-banner{
+margin:15px;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 15px 30px rgba(0,0,0,0.3);
+}
+
+.home-banner img{
+width:100%;
+height:180px;
+object-fit:cover;
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+<div class="menu-btn" onclick="toggleMenu()">☰</div>
+<div class="logo">WAV28 OFFICIAL</div>
+</div>
+
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<div class="sidebar" id="sidebar">
+<a onclick="showPage('home')">Home</a>
+<a onclick="showPage('pengumuman')">Pengumuman</a>
+<a onclick="showPage('member')">Member</a>
+<a onclick="showPage('trainee')">Trainee</a>
+<a onclick="showPage('founder')">Founder</a>
+<a onclick="showPage('admin')">Admin</a>
+</div>
+
+<div class="content">
+
+<!-- HOME -->
+<div id="home" class="page active">
+<h2 style="text-align:center">Welcome WAV28</h2>
+
+<div class="home-banner">
+<img id="bannerImg">
+</div>
+
+<div class="card">Open Trainee Generasi 1</div>
+<div class="card">New Agency</div>
+</div>
+
+<!-- PENGUMUMAN -->
+<div id="pengumuman" class="page">
+<h2>Pengumuman</h2>
+<div id="list"></div>
+</div>
+
+<!-- MEMBER -->
+<div id="member" class="page">
+<h2>Member</h2>
+<div class="grid" id="memberList"></div>
+</div>
+
+<!-- TRAINEE -->
+<div id="trainee" class="page">
+<h2>Trainee</h2>
+<div class="grid" id="traineeList"></div>
+</div>
+
+<!-- FOUNDER -->
+<div id="founder" class="page">
+<h2>Founder</h2>
+<div class="grid" id="founderList"></div>
+</div>
+
+<!-- PROFILE -->
+<div id="profile" class="page">
+<div class="profile-box">
+<img id="pImg">
+<h3 id="pNama"></h3>
+<p id="pStage"></p>
+<p id="pLine"></p>
+<p id="pJiko"></p>
+<p id="pFace"></p>
+<button onclick="showPage('member')">X</button>
+</div>
+</div>
+
+<!-- ADMIN -->
+<div id="admin" class="page">
+<h2>Admin</h2>
+
+<input id="username" placeholder="Username">
+<input type="password" id="pass" placeholder="Password">
+<button onclick="login()">Login</button>
+
+<div id="adminArea" style="display:none">
+
+<h3>Tambah Pengumuman</h3>
+<input id="judul" placeholder="Judul">
+<textarea id="isi"></textarea>
+<input type="file" id="imgNews">
+<button onclick="addNews()">Tambah</button>
+
+<h3>Tambah Member</h3>
+<input id="nama" placeholder="Nama">
+<input id="stage" placeholder="Nama Panggung">
+<input id="line" placeholder="Line">
+<input id="jiko" placeholder="Jiko">
+<input id="face" placeholder="Face Claim">
+
+<select id="tipe">
+<option value="member">Member</option>
+<option value="trainee">Trainee</option>
+<option value="founder">Founder</option>
+</select>
+
+<input type="file" id="fotoFile">
+<button onclick="addMember()">Tambah</button>
+
+</div>
+</div>
+
+</div>
+
+<script>
+const sidebar=document.getElementById('sidebar');
+const overlay=document.getElementById('overlay');
+
+function toggleMenu(){
+sidebar.classList.toggle('active');
+overlay.classList.toggle('active');
+}
+
+function showPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+sidebar.classList.remove('active');
+overlay.classList.remove('active');
+}
+
+/* LOGIN */
+const admins={admin:'admin123',wav28:'wav28pass'};
+let currentAdmin=null;
+
+function login(){
+let u=username.value;
+let p=pass.value;
+
+if(admins[u] && admins[u]===p){
+currentAdmin=u;
+adminArea.style.display='block';
+alert("Login berhasil");
+}else{
+alert("Login gagal");
+}
+}
+
+/* DATA */
+let dataNews=JSON.parse(localStorage.getItem('news'))||[];
+let dataMember=JSON.parse(localStorage.getItem('member'))||[];
+
+/* UTIL */
+function getBase64(file,cb){
+let r=new FileReader();
+r.onload=e=>cb(e.target.result);
+r.readAsDataURL(file);
+}
+
+function isAdmin(){return currentAdmin!=null}
+
+/* NEWS */
+function addNews(){
+if(!isAdmin()) return alert("Login dulu");
+
+let file=imgNews.files[0];
+
+if(file){
+getBase64(file,img=>{
+saveNews(img);
+});
+}else{
+saveNews(null); // ✅ boleh tanpa gambar
+}
+}
+
+function saveNews(img){
+dataNews.push({
+judul:judul.value,
+isi:isi.value,
+img:img
+});
+
+localStorage.setItem('news',JSON.stringify(dataNews));
+renderNews();
+}
+
+function deleteNews(i){
+if(!isAdmin()) return;
+dataNews.splice(i,1);
+localStorage.setItem('news',JSON.stringify(dataNews));
+renderNews();
+}
+
+function editNews(i){
+let n=dataNews[i];
+
+judul.value=n.judul;
+isi.value=n.isi;
+
+dataNews.splice(i,1);
+localStorage.setItem('news',JSON.stringify(dataNews));
+renderNews();
+}
+
+function renderNews(){
+list.innerHTML='';
+dataNews.forEach((n,i)=>{
+let d=document.createElement('div');
+d.className='card';
+
+d.innerHTML=`
+${n.img?`<img src="${n.img}">`:''}
+<h4>${n.judul}</h4>
+<p>${n.isi}</p>
+
+<button onclick="editNews(${i})">Edit</button>
+<button onclick="deleteNews(${i})">Delete</button>
+`;
+
+list.appendChild(d);
+});
+}
+
+/* MEMBER */
+function addMember(){
+if(!isAdmin()) return alert("Login dulu");
+
+let file=fotoFile.files[0];
+if(!file)return;
+
+getBase64(file,img=>{
+dataMember.push({
+nama:nama.value,
+stage:stage.value,
+line:line.value,
+jiko:jiko.value,
+face:face.value,
+tipe:tipe.value,
+img
+});
+
+localStorage.setItem('member',JSON.stringify(dataMember));
+renderMember();
+});
+}
+
+function deleteMember(i){
+if(!isAdmin()) return;
+dataMember.splice(i,1);
+localStorage.setItem('member',JSON.stringify(dataMember));
+renderMember();
+}
+
+function editMember(i){
+let m=dataMember[i];
+
+nama.value=m.nama;
+stage.value=m.stage;
+line.value=m.line;
+jiko.value=m.jiko;
+face.value=m.face;
+tipe.value=m.tipe;
+
+dataMember.splice(i,1);
+localStorage.setItem('member',JSON.stringify(dataMember));
+renderMember();
+}
+
+function renderMember(){
+['member','trainee','founder'].forEach(t=>{
+let c=document.getElementById(t+'List');
+c.innerHTML='';
+
+dataMember
+.filter(m=>m.tipe===t)
+.sort((a,b)=>a.nama.localeCompare(b.nama))
+.forEach((m,i)=>{
+let d=document.createElement('div');
+d.className='card';
+
+d.innerHTML=`
+<img src="${m.img}">
+<h4>${m.nama}</h4>
+
+<button onclick="editMember(${i})">Edit</button>
+<button onclick="deleteMember(${i})">Delete</button>
+`;
+
+d.onclick=()=>openProfile(m);
+c.appendChild(d);
+});
+});
+}
+
+function openProfile(m){
+showPage('profile');
+pImg.src=m.img;
+pNama.innerText=m.nama;
+pStage.innerText=m.stage;
+pLine.innerText=m.line;
+pJiko.innerText=m.jiko;
+pFace.innerText=m.face;
+}
+
+/* BANNER */
+let banners=[
+"https://picsum.photos/800/300?1",
+"https://picsum.photos/800/300?2",
+"https://picsum.photos/800/300?3"
+];
+
+let b=0;
+function rotateBanner(){
+bannerImg.src=banners[b];
+b=(b+1)%banners.length;
+}
+setInterval(rotateBanner,3000);
+rotateBanner();
+
+/* INIT */
+renderNews();
+renderMember();
+</script>
+
+</body>
+</html>
